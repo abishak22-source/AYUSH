@@ -1,0 +1,2816 @@
+/* =========================================================
+   AYUSH AYURVEDA SINGAPORE - STYLES (assets/css/style.css)
+
+   WHAT THIS FILE DOES
+   This file controls how the page LOOKS: colours, fonts,
+   sizes, spacing and layout. The page content itself is
+   in index.html.
+
+   HOW TO READ A CSS RULE
+     .hero { background-color: green; }
+       |          |                |
+       |          |                +-- value    (what to set it to)
+       |          +-- property     (what to change)
+       +-- selector  (which HTML element to style;
+                      ".hero" means class="hero" in index.html)
+
+   SECTIONS IN THIS FILE (same order as the page, top to bottom)
+   1.  Design tokens (colours, fonts, sizes)
+   2.  Base styles and helpers
+   3.  Buttons
+   4.  Header
+   5.  Hero and consultation form
+   6.  Trust highlights
+   7.  Section titles
+   8.  Areas of care
+   9.  Therapies
+   10. Consultation CTA banner
+   11. What to Expect + Why Ayush
+   12. FAQ
+   13. Clinic locations
+   14. Footer CTA
+   15. Responsive: tablet
+   16. Responsive: mobile
+   17. Responsive: very small phones
+   18. Animations (page loader, scroll reveals, hover effects)
+   19. Popups (shared modal frame, enquiry popup)
+   20. Branch popup
+   21. Enquiry form: extra field (spam trap, compact card on laptops, Thank You message)
+   22. Responsive finishing touches (small laptops, phones, touch screens, loading spinner)
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN TOKENS
+   A "token" is a value with a name (a CSS variable).
+   We write each colour ONCE here and reuse it everywhere
+   with var(--name). To change a colour on the whole site,
+   change it only in this block.
+   ":root" means the whole page.
+   ========================================================= */
+:root {
+  /* Colours */
+  --green-900: #0e4426;   /* darkest forest green (footer, banners) */
+  --green-800: #14532d;   /* main dark green (headings, buttons) */
+  --green-700: #1c6a3a;   /* medium green (step icons, focus border) */
+  --green-500: #4f9a3d;   /* leaf green (icons, accents) */
+  --green-100: #edf3e4;   /* light green card background */
+  --cream: #f7f4e6;       /* cream strip background */
+  --cream-button: #fbeebf; /* cream button colour */
+  --text: #24352b;        /* normal text colour */
+  --border: #cfd4cd;      /* thin grey border lines */
+  --white: #ffffff;
+  --error: #b3261e;       /* red for form error messages */
+
+  /* Fonts. If the first font cannot load, the browser tries the next one. */
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;       /* headings */
+  --font-sans: "Lexend", "Segoe UI", Arial, sans-serif;          /* body text */
+
+  /* Sizes and effects */
+  --container: 1180px;      /* maximum width of the page content */
+  --radius-card: 14px;      /* how round the card corners are */
+  --shadow-card: 0 4px 14px rgba(20, 60, 35, 0.10);  /* soft shadow under cards */
+}
+
+
+/* =========================================================
+   2. BASE STYLES AND HELPERS
+   Rules that apply to the whole page, plus a few small
+   helper classes that are reused in many sections.
+   ========================================================= */
+
+/* Make width and height INCLUDE padding and border.
+   This makes sizes much easier to calculate. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Scroll smoothly when a link jumps to another part of the page
+   (for example the "Book a Consultation" buttons). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Default text style for the whole page */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;   /* never allow sideways scrolling */
+  overflow-x: clip;     /* same result in newer browsers; unlike "hidden" it lets the sticky header (section 18.5) work while a popup is open */
+}
+
+/* Browsers add their own spacing to these elements.
+   We remove it so that we control all spacing ourselves. */
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove the bullet points and numbers from lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Images never grow wider than the box they are in */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Links use the text colour around them and have no underline */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* .container centres the content and keeps the same
+   side padding in every section. */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 48px);  /* 1180px + 24px padding on each side */
+  margin: 0 auto;      /* "auto" left and right = centred */
+  padding: 0 24px;
+}
+
+/* The hidden SVG at the top of index.html only STORES the icon
+   drawings. It has no size, so it takes up no space on the page. */
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Default look for every icon: a 24px line drawing.
+   "currentColor" means "use the same colour as the text". */
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;            /* never squash the icon */
+  fill: none;                /* no fill inside the shape... */
+  stroke: currentColor;      /* ...only an outline */
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* .sr-only hides text from the eye but keeps it for screen readers
+   (software that reads the page aloud for blind visitors).
+   Used for the form labels. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shared spacing for the main content sections */
+.section {
+  position: relative;
+  padding: 30px 0 0;
+}
+
+
+/* =========================================================
+   3. BUTTONS
+   Every button uses the class "btn" (the shared shape)
+   plus ONE colour class: btn-outline, btn-green or btn-cream.
+   Example in HTML:  class="btn btn-green"
+   ========================================================= */
+
+/* The shared shape: a pill with centred content */
+.btn {
+  display: inline-flex;      /* icon and text sit side by side */
+  align-items: center;
+  justify-content: center;
+  gap: 10px;                 /* space between icon and text */
+  padding: 10px 26px;
+  border: 1.5px solid var(--green-800);
+  border-radius: 999px;      /* a very large radius makes a pill shape */
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;       /* keep the button text on one line */
+  cursor: pointer;           /* show the hand cursor */
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;  /* smooth colour change on hover */
+}
+
+/* Icons inside buttons are a little smaller and bolder */
+.btn .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+/* A green ring appears when someone moves to a button
+   with the keyboard (Tab key). This helps keyboard users. */
+.btn:focus-visible,
+.faq-question:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* White button with a green border */
+.btn-outline {
+  background: var(--white);
+  color: var(--green-800);
+}
+
+.btn-outline:hover {
+  background: var(--green-100);
+}
+
+/* Solid dark-green button */
+.btn-green {
+  background: var(--green-800);
+  color: var(--white);
+}
+
+.btn-green:hover {
+  background: var(--green-900);
+}
+
+/* Cream button (used on the dark-green banners) */
+.btn-cream {
+  background: var(--cream-button);
+  border-color: var(--cream-button);
+  color: var(--green-900);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.btn-cream:hover {
+  background: #fff6d6;
+}
+
+
+/* =========================================================
+   4. HEADER
+   Logo on the left, "Call Us" and "WhatsApp" on the right.
+   ========================================================= */
+.site-header {
+  background: var(--white);
+}
+
+/* Flexbox row: "space-between" pushes the logo to the left
+   and the buttons to the right. */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The logo is the clinic's own image file (assets/images/logo.webp).
+   Only the height is set; "width: auto" keeps the original proportions. */
+.logo-image {
+  height: 64px;
+  width: auto;
+}
+
+/* The two buttons sit side by side */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+/* =========================================================
+   5. HERO AND CONSULTATION FORM
+   The hero is the big banner picture at the top of the page.
+   The white form card sits on top of it, on the right side.
+   ========================================================= */
+.hero {
+  position: relative;
+  background-color: var(--green-900);   /* shown while the picture is loading */
+  /* The client's complete banner is the hero background.
+     The path starts with "../" because this file is inside the css/
+     folder: "../" goes up one folder, then into assets/images/. */
+  background-image: url("../images/hero-background.png");
+  /* "100% auto" = as wide as the screen, height follows automatically,
+     so the picture is never cropped, stretched or zoomed. */
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  /* Match the actual banner image dimensions so no blank green area remains. */
+  aspect-ratio: 2086 / 754;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;        /* form card vertically centred */
+  justify-content: flex-end;  /* form card on the right side */
+  height: 100%;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* Keep the consultation card aligned with the banner while leaving it room below. */
+.hero .form-card {
+  transform: translateY(8px);
+}
+
+/* The banner picture already contains the heading and logo.
+   The HTML heading is hidden from view (so the words are not shown twice)
+   but stays in the page for screen readers and search engines. */
+.hero-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ----- The white form card ----- */
+.form-card {
+  flex-shrink: 0;            /* never squash the card */
+  width: 362px;
+  padding: 10px 26px 18px;
+  background: var(--white);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  text-align: center;
+  scroll-margin-top: 16px;   /* leaves a small gap above the card when a link scrolls to it */
+}
+
+/* Small two-leaf picture above the form heading */
+.form-leaf {
+  display: block;
+  width: 30px;
+  height: 26px;
+  margin: 0 auto;
+}
+
+/* "Book Your Consultation" heading */
+.form-title {
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--green-800);
+}
+
+.consult-form {
+  text-align: left;
+}
+
+/* ----- Form fields -----
+   Each field is a box (.field) that holds an icon and an input.
+   "position: relative" lets us place the icon exactly inside the box. */
+.field {
+  position: relative;
+  margin-bottom: 9px;
+}
+
+/* Shared look of text boxes, the dropdown and the message box */
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0 14px 0 46px;   /* 46px on the left leaves room for the icon */
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 300;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* The message box is taller and can be resized up and down */
+.field textarea {
+  height: auto;
+  min-height: 52px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+/* The dropdown: hide the browser's own arrow
+   (we show our own chevron icon instead) */
+.field select {
+  padding-right: 40px;
+  appearance: none;
+  -webkit-appearance: none;   /* same thing, for Safari */
+  cursor: pointer;
+}
+
+/* Placeholder = the grey hint text inside an empty field.
+   Here we make it the normal text colour. */
+.field ::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+
+/* Green border and soft glow while the visitor is typing in a field */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgba(28, 106, 58, 0.15);
+}
+
+/* Icon on the left inside each field */
+.field-icon {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--text);
+  pointer-events: none;   /* clicks go through the icon to the input */
+}
+
+/* Small down-arrow on the right of the dropdown */
+.field-chevron {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* ----- Error state -----
+   assets/js/script.js adds the class "has-error" to a field when its
+   value is not valid. These rules then show the red style. */
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--error);
+}
+
+/* The error message is hidden by default... */
+.field-error {
+  display: none;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--error);
+}
+
+/* ...and shown only when its parent has the "has-error" class */
+.has-error > .field-error {
+  display: block;
+}
+
+/* ----- Submit button ----- */
+.btn-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 20px;
+  gap: 14px;
+  font-size: 18.5px;
+}
+
+/* The button looks faded while the form is being sent */
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ----- Consent checkbox ("I agree to be contacted...") ----- */
+.consent {
+  margin-top: 12px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 11.5px;
+  font-weight: 300;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.consent-label input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--green-800);   /* colour of the tick box */
+  cursor: pointer;
+}
+
+/* ----- Success / failure message below the form -----
+   Hidden by default. assets/js/script.js adds "is-success" or "is-error"
+   to show it in green or red. */
+.form-status {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.form-status.is-success {
+  display: block;
+  background: var(--green-100);
+  border: 1px solid #b9d3a4;
+  color: var(--green-800);
+}
+
+.form-status.is-error {
+  display: block;
+  background: #fdecea;
+  border: 1px solid #f0b7b2;
+  color: var(--error);
+}
+
+
+/* =========================================================
+   6. TRUST HIGHLIGHTS
+   The cream strip with three facts
+   ("Established in 2008" and so on).
+   ========================================================= */
+.trust {
+  background: var(--cream);
+}
+
+/* CSS Grid with 3 equal columns.
+   "1fr" means "one equal share of the free space". */
+.trust-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 3px 12px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+/* Thin vertical line between items.
+   "A + A" means "an item that comes right after another item",
+   so the first item gets no line. */
+.trust-item + .trust-item {
+  border-left: 1.5px solid #e3cf7a;
+}
+
+.trust-item .icon {
+  width: 36px;
+  height: 36px;
+  color: var(--green-500);
+  stroke-width: 1.4;
+}
+
+
+/* =========================================================
+   7. SECTION TITLES
+   Heading styles that are reused by several sections.
+   ========================================================= */
+
+/* Centred green heading, e.g. "Explore Our Areas of Care" */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--green-800);
+}
+
+/* A slightly bigger version (used by the Therapies heading) */
+.section-title-large {
+  font-size: 37px;
+}
+
+/* Adds thin green lines on both sides of the title */
+.section-title-lined {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* ::before and ::after create two extra "pretend" elements,
+   one before the text and one after. Each one is a 72px line. */
+.section-title-lined::before,
+.section-title-lined::after {
+  content: "";
+  flex: 0 0 72px;
+  height: 1.5px;
+  background: #8fb878;
+}
+
+/* Small text line under a section title */
+.section-subtitle {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 300;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Left-aligned heading, e.g. "What to Expect", "Why Ayush?" */
+.block-title {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--green-800);
+}
+
+
+/* =========================================================
+   8. AREAS OF CARE
+   Four light-green cards in one row.
+   ========================================================= */
+.care {
+  overflow: hidden; /* keeps the leaf sprigs from causing sideways scrolling */
+  padding-top: 18px;
+  background: linear-gradient(180deg, #fbfaf3 0%, var(--white) 100%);  /* soft cream fading to white */
+}
+
+/* Grid with 4 equal columns */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  max-width: 1050px;
+  margin: 18px auto 0;
+}
+
+/* One card: icon on the left, text on the right */
+.care-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 82px;
+  padding: 12px 16px;
+  background: var(--green-100);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 8px rgba(20, 60, 35, 0.06);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-900);
+}
+
+.care-card .icon {
+  width: 48px;
+  height: 48px;
+  color: var(--green-500);
+  stroke-width: 1.2;
+}
+
+/* Decorative leaf sprigs at the left and right page edges */
+.deco-sprig {
+  position: absolute;
+  top: 10px;
+  width: 96px;
+  height: 160px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* "scaleX(-1)" flips the left sprig like a mirror */
+.deco-sprig-left {
+  left: -14px;
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+.deco-sprig-right {
+  right: -14px;
+  transform: rotate(-8deg);
+}
+
+
+/* =========================================================
+   9. THERAPIES
+   Six photo cards: 3 columns x 2 rows.
+   ========================================================= */
+.therapies {
+  padding-top: 32px;
+}
+
+/* Grid with 3 equal columns.
+   gap: 16px between rows, 20px between columns. */
+.therapy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 20px;
+  margin-top: 12px;
+}
+
+/* One card. "overflow: hidden" cuts the photo
+   to the rounded corners of the card. */
+.therapy-card {
+  position: relative;
+  height: 196px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--green-800);
+  box-shadow: var(--shadow-card);
+}
+
+/* The photo fills the whole card.
+   "object-fit: cover" crops the photo instead of stretching it.
+   "object-position" chooses which part stays visible
+   (first number = left/right, second number = up/down). */
+.therapy-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;   /* default for all cards (Kativasthi uses this) */
+}
+
+/* Fine-tune which part of each photo stays visible.
+   img[src*="abhyangam"] means "an image whose file name
+   contains the word abhyangam". */
+.therapy-card img[src*="abhyangam"]   { object-position: 62% 50%; }
+.therapy-card img[src*="elakizhi"]    { object-position: 50% 22%; }
+.therapy-card img[src*="shirodhara"]  { object-position: 50% 80%; }
+.therapy-card img[src*="nasyam"]      { object-position: 50% 0%; }
+.therapy-card img[src*="steam-bath"]  { object-position: 50% 18%; }
+
+/* Dark-green information area at the bottom of the card.
+   It is placed on top of the photo with "position: absolute".
+   The gradient fades from see-through (top) to solid green (bottom). */
+.therapy-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 16px 9px 16px;
+  color: var(--white);
+  background: linear-gradient(180deg, rgba(20, 83, 45, 0) 0%, rgba(20, 83, 45, 0.88) 26%, var(--green-800) 60%);
+}
+
+.therapy-info .icon {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.2;
+}
+
+/* Therapy name */
+.therapy-info h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Therapy description */
+.therapy-info p {
+  margin-top: 1px;
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   10. CONSULTATION CTA BANNER
+   The dark-green pill-shaped banner:
+   "Find the Right Therapy for You".
+   (CTA = "call to action", a part that asks the visitor
+   to do something, here: book a consultation.)
+   ========================================================= */
+.cta-section {
+  padding-top: 22px;
+}
+
+.cta-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 88px;
+  margin: 0 -10px;                  /* negative margin makes the banner a little wider than the container */
+  padding: 12px 44px 12px 324px;    /* 324px on the left leaves room for the herb photo */
+  overflow: hidden;
+  border-radius: 999px;             /* pill shape */
+  color: var(--white);
+  background: linear-gradient(90deg, #1b5e33 0%, var(--green-800) 45%, var(--green-900) 100%);
+}
+
+/* Herb photo on the left, fading into the green banner.
+   "mask-image" makes the right edge of the photo fade out. */
+.cta-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%);  /* for Safari */
+  mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
+}
+
+/* "flex: 1" = the text takes all the free space,
+   which pushes the button to the right. */
+.cta-text {
+  flex: 1;
+}
+
+.cta-text h2 {
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.cta-text p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 300;
+}
+
+.cta-banner .btn {
+  padding: 11px 28px;
+  font-size: 19px;
+}
+
+
+/* =========================================================
+   11. WHAT TO EXPECT + WHY AYUSH
+   Two columns: the three steps on the left,
+   the three reasons on the right.
+   ========================================================= */
+.expect-why {
+  padding-top: 16px;
+}
+
+/* Grid with 2 columns; the left one is slightly wider */
+.expect-why-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+}
+
+.expect {
+  padding: 0 30px 0 40px;
+}
+
+/* The border-left draws the thin line between the two columns */
+.why {
+  padding: 0 40px 0 44px;
+  border-left: 1.5px solid var(--border);
+}
+
+/* ----- The three steps (left column) ----- */
+.steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  max-width: 540px;
+}
+
+/* One step: round icon on top, label below */
+.step {
+  display: flex;
+  flex-direction: column;   /* stack the children top to bottom */
+  align-items: center;
+  flex: 1;
+  text-align: center;
+}
+
+/* Light-green circle behind the step icon.
+   "border-radius: 50%" turns a square into a circle. */
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.step-icon .icon {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.3;
+}
+
+.step-label {
+  margin-top: 6px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--green-900);
+}
+
+/* Arrow between two steps. It has the same height as the circle,
+   so it sits in the middle of the circles. */
+.step-arrow {
+  display: flex;
+  align-items: center;
+  height: 82px;
+  color: var(--green-700);
+}
+
+/* ----- The three reasons (right column) ----- */
+.why-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* One reason: green tick on the left, text on the right */
+.why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.22;
+}
+
+/* The bold words at the start of each reason */
+.why-list strong {
+  font-weight: 500;
+  color: var(--green-900);
+}
+
+.why-list .icon {
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  color: #2f9e44;
+}
+
+
+/* =========================================================
+   12. FAQ (Frequently Asked Questions)
+   Cream panel: photo on the left, three questions on the
+   right. Clicking a question opens or closes its answer.
+   The click is handled in assets/js/script.js, which adds or
+   removes the class "is-open" on the .faq-item.
+   ========================================================= */
+.faq-section {
+  padding-top: 20px;
+}
+
+.faq-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 54px;
+  margin: 0 -12px;
+  padding: 12px 44px 18px 22px;
+  background: var(--cream);
+  border-radius: 16px;
+}
+
+/* The photo keeps a fixed size of 286 x 200 */
+.faq-image {
+  flex: 0 0 286px;
+  width: 286px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* The questions take the rest of the width */
+.faq-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.faq-content .block-title {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+/* One white box holding a question and its answer */
+.faq-item {
+  margin-bottom: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+}
+
+/* The question is a <button>, so it can be clicked and also
+   used with the keyboard. We remove the normal button look. */
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* text on the left, arrow on the right */
+  gap: 16px;
+  width: 100%;
+  padding: 5px 18px 0 26px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.faq-question .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  transition: transform 0.25s ease;   /* the arrow turns smoothly */
+}
+
+/* When the item is closed (NOT open), the arrow points sideways */
+.faq-item:not(.is-open) .faq-question .icon {
+  transform: rotate(-90deg);
+}
+
+/* A closed question gets even padding so the row looks centred */
+.faq-item:not(.is-open) .faq-question {
+  padding-bottom: 5px;
+}
+
+/* Open/close animation.
+   A closed answer has a grid row of height 0 ("0fr").
+   An open answer has its full height ("1fr").
+   The transition makes the change smooth. */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+/* Hides the answer text while the row has zero height */
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-answer p {
+  padding: 0 60px 6px 26px;
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   13. CLINIC LOCATIONS
+   Light-green banner with three parts:
+   text | button | photo.
+   ========================================================= */
+.locations-section {
+  padding: 10px 0 14px;
+}
+
+/* Grid with 3 columns. The photo column is always 316px wide;
+   the other two share the remaining space. */
+.locations-banner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 316px;
+  align-items: center;
+  min-height: 84px;
+  margin: 0 -16px;
+  overflow: hidden;
+  background: var(--green-100);
+  border-radius: 14px;
+}
+
+/* Part 1: pin icon and text */
+.locations-info {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 20px 12px 84px;
+}
+
+.locations-info .icon {
+  width: 44px;
+  height: 44px;
+  color: var(--green-700);
+}
+
+.locations-info h2 {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-800);
+}
+
+.locations-info p {
+  font-size: 14.5px;
+  font-weight: 300;
+}
+
+/* Part 2: the button, with a thin line on its left */
+.locations-action {
+  display: flex;
+  justify-content: center;
+  padding: 10px 20px;
+  border-left: 1.5px solid #cdd9c0;
+}
+
+.locations-action .btn {
+  padding: 9px 30px;
+  font-size: 16px;
+}
+
+/* Part 3: the photo */
+.locations-image {
+  /* height 0 + min-height 100% makes the photo fill the banner
+     without making the banner taller */
+  align-self: stretch;
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+
+/* =========================================================
+   14. FOOTER CTA
+   Full-width dark-green banner at the very bottom.
+   ========================================================= */
+.footer-cta {
+  background: linear-gradient(180deg, var(--green-800) 0%, var(--green-900) 100%);
+  color: var(--white);
+}
+
+/* Text on the left, button on the right */
+.footer-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 84px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 110px;
+  padding-right: 110px;
+}
+
+.footer-cta-text h2 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.footer-cta-text p {
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 300;
+}
+
+.footer-cta .btn {
+  padding: 10px 32px;
+  font-size: 19px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN (sections 15, 16 and 17)
+
+   "Responsive" means the page changes its layout to fit
+   the screen. All the rules ABOVE describe the desktop
+   layout. The rules BELOW only change what needs to be
+   different on smaller screens.
+
+   @media (max-width: 1024px) { ... } means:
+   "use these rules only when the screen is 1024px wide
+   or narrower".
+
+   A phone uses sections 15 AND 16 together, because a
+   phone is narrower than both 1024px and 767px.
+   ========================================================= */
+
+
+/* =========================================================
+   15. RESPONSIVE: TABLET (screens up to 1024px wide)
+   ========================================================= */
+@media (max-width: 1024px) {
+
+  /* (The hero and the form card are in section 22.1: they change
+     already at 1199px, a little earlier than the rest of this block.) */
+
+  /* Trust strip: smaller text and icons */
+  .trust-item {
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .trust-item .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  /* Areas of care: 2 cards per row instead of 4 */
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 640px;
+  }
+
+  .deco-sprig {
+    width: 60px;
+    height: 100px;
+    opacity: 0.6;
+  }
+
+  /* Therapies: 2 cards per row instead of 3 */
+  .therapy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* CTA banner: smaller photo and text */
+  .cta-banner {
+    margin: 0;
+    padding-right: 28px;
+    padding-left: 190px;
+  }
+
+  .cta-image {
+    width: 170px;
+  }
+
+  .cta-text h2 {
+    font-size: 25px;
+  }
+
+  .cta-banner .btn,
+  .footer-cta .btn {
+    font-size: 16px;
+  }
+
+  /* What to Expect + Why Ayush: one column, stacked */
+  .expect-why-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .expect,
+  .why {
+    padding: 0;
+  }
+
+  /* The dividing line moves from the left side to the top */
+  .why {
+    padding-top: 22px;
+    border-left: 0;
+    border-top: 1.5px solid var(--border);
+  }
+
+  .steps {
+    max-width: none;
+  }
+
+  /* FAQ: smaller photo and spacing */
+  .faq-panel {
+    gap: 26px;
+    margin: 0;
+    padding: 16px 20px 20px;
+  }
+
+  .faq-image {
+    flex-basis: 220px;
+    width: 220px;
+  }
+
+  /* Locations: narrower photo column */
+  .locations-banner {
+    grid-template-columns: 1.2fr 1fr 180px;
+    margin: 0;
+  }
+
+  .locations-info {
+    gap: 16px;
+    padding-left: 24px;
+  }
+
+  .locations-action .btn {
+    padding: 9px 18px;
+    font-size: 14.5px;
+  }
+
+  .footer-cta-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+
+/* =========================================================
+   16. RESPONSIVE: MOBILE (screens up to 767px wide)
+   Most things are stacked in one column here.
+   ========================================================= */
+@media (max-width: 767px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Header: smaller logo and buttons so everything fits */
+  .header-inner {
+    min-height: 64px;
+    gap: 8px;
+  }
+
+  .logo-image {
+    height: 46px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    gap: 5px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .header-actions .btn .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Form: bigger fields that are easier to tap with a finger */
+  .form-card {
+    padding: 12px 18px 18px;
+  }
+
+  /* (The field sizes for touch screens are in section 22.1.) */
+
+  .consent-label {
+    font-size: 12.5px;
+  }
+
+  /* Trust strip: one item per row */
+  .trust-list {
+    grid-template-columns: 1fr;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .trust-item {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 8px 4px;
+  }
+
+  /* The line between items moves from the left side to the top */
+  .trust-item + .trust-item {
+    border-left: 0;
+    border-top: 1px solid #e3cf7a;
+  }
+
+  /* Titles: smaller text and shorter side lines */
+  .section-title,
+  .section-title-large {
+    font-size: 25px;
+  }
+
+  .section-title-lined {
+    gap: 12px;
+  }
+
+  .section-title-lined::before,
+  .section-title-lined::after {
+    flex-basis: 22px;
+  }
+
+  .section-subtitle {
+    font-size: 14.5px;
+  }
+
+  .block-title {
+    font-size: 25px;
+  }
+
+  /* Areas of care: no leaf sprigs, smaller cards */
+  .deco-sprig {
+    display: none;
+  }
+
+  .care-grid {
+    gap: 10px;
+  }
+
+  .care-card {
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 68px;
+    padding: 10px;
+    font-size: 14.5px;
+  }
+
+  .care-card .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Therapies: one card per row */
+  .therapy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .therapy-card {
+    height: 210px;
+  }
+
+  /* CTA banner: stacked and centred */
+  .cta-banner {
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 20px 22px;
+    border-radius: 22px;
+    text-align: center;
+  }
+
+  /* The herb photo moves to the top of the banner and fades downwards */
+  .cta-image {
+    position: static;
+    width: calc(100% + 40px);
+    max-width: none;
+    height: 120px;
+    margin: 0 -20px;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+
+  .cta-text h2 {
+    font-size: 24px;
+  }
+
+  .cta-banner .btn,
+  .footer-cta .btn {
+    width: 100%;
+    max-width: 320px;
+    font-size: 17px;
+  }
+
+  /* Steps stay in one row but get smaller */
+  .steps {
+    gap: 2px;
+  }
+
+  .step-icon,
+  .step-arrow {
+    height: 62px;
+  }
+
+  .step-icon {
+    width: 62px;
+  }
+
+  .step-icon .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .step-arrow .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .step-label {
+    font-size: 13px;
+  }
+
+  .why-list li {
+    gap: 14px;
+  }
+
+  /* FAQ: photo above the questions */
+  .faq-panel {
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .faq-image {
+    flex: none;
+    width: 100%;
+    height: 170px;
+  }
+
+  .faq-content {
+    width: 100%;
+  }
+
+  .faq-content .block-title {
+    font-size: 23px;
+  }
+
+  .faq-question {
+    padding: 9px 12px 2px 14px;
+    font-size: 15px;
+  }
+
+  .faq-item:not(.is-open) .faq-question {
+    padding-bottom: 9px;
+  }
+
+  .faq-answer p {
+    padding: 0 14px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Locations: text, button and photo stacked */
+  .locations-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .locations-info {
+    padding: 18px 16px 6px;
+  }
+
+  .locations-action {
+    padding: 10px 16px 18px;
+    border-left: 0;
+  }
+
+  .locations-action .btn {
+    width: 100%;
+    max-width: 320px;
+    font-size: 16px;
+  }
+
+  .locations-image {
+    height: 130px;
+    min-height: 0;
+  }
+
+  /* Footer CTA: stacked and centred */
+  .footer-cta-inner {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 16px 26px;
+    text-align: center;
+  }
+
+  .footer-cta-text h2 {
+    font-size: 21px;
+  }
+
+  .footer-cta-text p {
+    font-size: 14.5px;
+  }
+}
+
+
+/* =========================================================
+   17. RESPONSIVE: VERY SMALL PHONES (screens up to 380px wide)
+   A few last changes so nothing is squeezed.
+   ========================================================= */
+@media (max-width: 380px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .logo-image {
+    height: 38px;
+  }
+
+  .header-actions .btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  /* Areas of care: one card per row */
+  .care-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-label {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================================
+   18. ANIMATIONS
+   Everything that MOVES is in this one section, so it is easy
+   to find, change or switch off. Nothing here changes the
+   design: colours, sizes, spacing and layout stay the same.
+
+   HOW AN ANIMATION IS WRITTEN IN CSS
+   - "transition" = change smoothly from one value to another,
+     e.g. when the mouse moves over a button.
+   - "@keyframes" + "animation" = a movement that plays by
+     itself, e.g. the spinning circle of the page loader.
+
+   WHY "translate", "scale" AND "rotate"?
+   These three properties move, resize and turn an element
+   WITHOUT pushing other elements around, so the layout never
+   jumps. Browsers can also animate them very smoothly.
+     translate: 0 26px;   move 26px down
+     scale: 1.05;         5% bigger
+     rotate: 3deg;        turn by 3 degrees
+
+   PARTS OF THIS SECTION
+   18.1 Animation settings (speed and easing)
+   18.2 Page loader
+   18.3 Scroll reveal (elements appear when scrolled to)
+   18.4 Buttons
+   18.5 Header and logo
+   18.6 Form
+   18.7 Cards, images and lists (hover effects)
+   18.8 FAQ
+   18.9 Background elements (leaf movement)
+   18.10 Reduced motion (accessibility)
+   ========================================================= */
+
+
+/* ----- 18.1 ANIMATION SETTINGS -----
+   "Easing" describes HOW a movement speeds up and slows down.
+   This curve starts fast and ends very softly, which feels
+   calm and high-quality. Change it here to change it everywhere. */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-time: 0.8s;      /* how long a scroll reveal takes */
+  --reveal-step: 80ms;      /* waiting time between two elements in a row */
+}
+
+
+/* ----- 18.2 PAGE LOADER -----
+   A white cover with the logo and a small spinning circle.
+   It is shown while the page is loading and then fades away.
+
+   It is made with body::before (the white cover with the logo)
+   and body::after (the circle), so no extra HTML is needed.
+
+   assets/js/script.js adds the class "page-loaded" to <html> when the
+   page is ready. That class fades the loader out.
+   SAFETY NET: if JavaScript does not run, the "loader-hide"
+   animation removes the loader by itself after 3 seconds. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;           /* stays in place, covers the screen */
+  pointer-events: none;      /* clicks always go through the loader */
+}
+
+/* The white cover with the logo in the middle */
+body::before {
+  inset: 0;                  /* top, right, bottom and left are all 0 */
+  z-index: 1000;             /* on top of everything else */
+  background: var(--white) url("../images/logo.webp") center calc(50% - 34px) / 150px auto no-repeat;
+  animation: loader-hide 0.5s ease 3s forwards;
+}
+
+/* The spinning circle below the logo */
+body::after {
+  top: calc(50% + 34px);
+  left: 50%;
+  z-index: 1001;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;        /* half the width, so the circle is centred */
+  border: 3px solid var(--green-100);
+  border-top-color: var(--green-800);   /* one dark part makes the turning visible */
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite, loader-hide 0.5s ease 3s forwards;
+}
+
+/* The page is ready: fade the loader out and then hide it */
+html.page-loaded body::before,
+html.page-loaded body::after {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+html.page-loaded body::before {
+  animation: none;
+}
+
+html.page-loaded body::after {
+  animation: loader-spin 0.8s linear infinite;   /* keep turning while it fades */
+}
+
+/* One full turn of the circle */
+@keyframes loader-spin {
+  to { rotate: 360deg; }
+}
+
+/* Fade out and hide (used by the safety net) */
+@keyframes loader-hide {
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+/* ----- 18.3 SCROLL REVEAL -----
+   Headings, paragraphs, images and cards fade in and slide
+   softly into place when the visitor scrolls to them.
+
+   HOW IT WORKS
+   1. assets/js/script.js adds the class "has-motion" to <html> and
+      the class "reveal" to every element that should animate.
+      -> the element starts invisible and a little out of place.
+   2. When the element scrolls into view, JavaScript adds the
+      class "is-visible".
+      -> the element fades in and moves to its normal place.
+   3. When the animation has finished, JavaScript removes the
+      classes again, so the element is exactly as before.
+
+   Because the hidden state needs "has-motion" (added by
+   JavaScript), the page is still fully visible if JavaScript
+   is switched off. */
+
+/* Start state: invisible and 26px lower */
+html.has-motion .reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity var(--reveal-time) var(--ease-smooth),
+              translate var(--reveal-time) var(--ease-smooth),
+              scale var(--reveal-time) var(--ease-smooth);
+  will-change: opacity, translate;   /* tells the browser to prepare for a smooth animation */
+}
+
+/* Other start positions. JavaScript adds ONE of these next to "reveal". */
+html.has-motion .reveal-down  { translate: 0 -18px; }           /* comes from above */
+html.has-motion .reveal-left  { translate: -30px 0; }           /* comes from the left */
+html.has-motion .reveal-right { translate: 30px 0; }            /* comes from the right */
+html.has-motion .reveal-zoom  { translate: 0 0; scale: 0.95; }  /* grows a little */
+html.has-motion .reveal-image { translate: 0 0; scale: 1.12; }  /* photo: starts zoomed in, settles back */
+
+/* End state: fully visible, in its normal place and size */
+html.has-motion .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Stagger: when several elements appear together, each one waits
+   a little longer than the one before it, so they appear one
+   after another. JavaScript adds the right class. */
+html.has-motion .reveal-delay-1 { transition-delay: calc(var(--reveal-step) * 1); }
+html.has-motion .reveal-delay-2 { transition-delay: calc(var(--reveal-step) * 2); }
+html.has-motion .reveal-delay-3 { transition-delay: calc(var(--reveal-step) * 3); }
+html.has-motion .reveal-delay-4 { transition-delay: calc(var(--reveal-step) * 4); }
+html.has-motion .reveal-delay-5 { transition-delay: calc(var(--reveal-step) * 5); }
+html.has-motion .reveal-delay-6 { transition-delay: calc(var(--reveal-step) * 6); }
+html.has-motion .reveal-delay-7 { transition-delay: calc(var(--reveal-step) * 7); }
+html.has-motion .reveal-delay-8 { transition-delay: calc(var(--reveal-step) * 8); }
+
+/* Section titles: the two thin lines grow outwards from the text.
+   "transform-origin" sets the point the line grows from. */
+.section-title-lined::before { transform-origin: right center; }
+.section-title-lined::after  { transform-origin: left center; }
+
+html.has-motion .section-title-lined.reveal::before,
+html.has-motion .section-title-lined.reveal::after {
+  scale: 0 1;   /* width 0, normal height */
+  transition: scale 0.9s var(--ease-smooth) 0.35s;
+}
+
+html.has-motion .section-title-lined.reveal.is-visible::before,
+html.has-motion .section-title-lined.reveal.is-visible::after {
+  scale: 1 1;
+}
+
+/* Therapy photos: start a little zoomed in and settle back
+   while the card fades in. */
+html.has-motion .therapy-card.reveal img {
+  scale: 1.14;
+  transition: scale 1.4s var(--ease-smooth);
+}
+
+html.has-motion .therapy-card.reveal.is-visible img {
+  scale: 1;
+}
+
+
+/* ----- 18.4 BUTTONS -----
+   Hover: the button lifts 2px and gets a soft shadow.
+   Click: the button is pressed in a tiny bit.
+   This rule only ADDS translate and scale to the list of
+   things that change smoothly (the colours were already there). */
+.btn {
+  transition: background-color 0.25s ease, color 0.25s ease,
+              box-shadow 0.3s ease,
+              translate 0.3s var(--ease-smooth), scale 0.15s ease;
+}
+
+/* The icon inside a button also moves smoothly */
+.btn .icon {
+  transition: translate 0.3s var(--ease-smooth);
+}
+
+/* Click effect (also works when tapping on a phone).
+   Only for visitors who have not asked for less movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active {
+    scale: 0.97;
+  }
+}
+
+
+/* ----- HOVER EFFECTS (18.4 to 18.8) -----
+   "@media (hover: hover)" means: only on devices with a mouse.
+   On phones there is no hover, and a hover effect would stay
+   "stuck" after a tap, so we leave it out there.
+   "prefers-reduced-motion: no-preference" means: only for
+   visitors who have NOT asked for less movement. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  /* Buttons lift up */
+  .btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 18px rgba(20, 60, 35, 0.18);
+  }
+
+  /* While pressed, the button goes back down */
+  .btn:active {
+    translate: 0 0;
+  }
+
+  /* The arrow at the end of a button slides to the right.
+     ":last-child" picks the icon that comes AFTER the text. */
+  .btn:hover .icon:last-child {
+    translate: 4px 0;
+  }
+
+  /* 18.5 Logo grows a tiny bit */
+  .logo:hover .logo-image {
+    scale: 1.04;
+  }
+
+  /* 18.6 Form fields: slightly darker border under the mouse */
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: #9db3a2;
+  }
+
+  /* 18.7 Trust strip: the icon grows a little */
+  .trust-item:hover .icon {
+    scale: 1.12;
+  }
+
+  /* 18.7 Areas of care cards: lift up with a deeper shadow */
+  .care-card:hover {
+    translate: 0 -5px;
+    box-shadow: 0 12px 24px rgba(20, 60, 35, 0.14);
+  }
+
+  .care-card:hover .icon {
+    scale: 1.08;
+  }
+
+  /* 18.7 Therapy cards: lift up and zoom the photo slowly */
+  .therapy-card:hover {
+    translate: 0 -5px;
+    box-shadow: 0 14px 28px rgba(20, 60, 35, 0.20);
+  }
+
+  .therapy-card:hover img {
+    scale: 1.07;
+  }
+
+  .therapy-card:hover .therapy-info .icon {
+    scale: 1.1;
+  }
+
+  /* 18.7 Banner photos zoom a little when the mouse is on the banner */
+  .cta-banner:hover .cta-image {
+    scale: 1.05;
+  }
+
+  .locations-banner:hover .locations-image {
+    scale: 1.06;
+  }
+
+  /* 18.7 Steps: the round icon lifts up */
+  .step:hover .step-icon {
+    translate: 0 -4px;
+    box-shadow: 0 8px 16px rgba(20, 60, 35, 0.12);
+  }
+
+  /* 18.7 Why Ayush: the green tick grows a little */
+  .why-list li:hover .icon {
+    scale: 1.12;
+  }
+
+  /* 18.8 FAQ: green border, soft shadow and green question text */
+  .faq-item:hover {
+    border-color: #8fb878;
+    box-shadow: 0 4px 12px rgba(20, 60, 35, 0.08);
+  }
+
+  .faq-question:hover {
+    color: var(--green-800);
+  }
+
+  /* 18.8 FAQ photo: grows a tiny bit with a soft shadow */
+  .faq-image:hover {
+    scale: 1.02;
+    box-shadow: 0 10px 24px rgba(20, 60, 35, 0.16);
+  }
+}
+
+
+/* ----- 18.5 HEADER AND LOGO ----- */
+
+/* The header stays at the top of the screen while the page scrolls.
+   "position: sticky" keeps it in its normal place in the layout,
+   so nothing on the page moves or changes size.
+   assets/js/script.js (section 8) adds the classes "is-scrolled" and "is-hidden". */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 800;             /* above the page, below the popups (900) */
+  transition: translate 0.45s var(--ease-smooth), box-shadow 0.3s ease;
+}
+
+/* The page is not at the very top: a soft shadow separates the header */
+.site-header.is-scrolled {
+  box-shadow: 0 4px 18px rgba(20, 60, 35, 0.10);
+}
+
+/* Scrolling down: the header slides up out of the way.
+   It slides back as soon as the visitor scrolls up. */
+.site-header.is-hidden {
+  translate: 0 -100%;
+  box-shadow: none;
+}
+
+/* Thin green line at the bottom of the header that grows from left
+   to right while the page is scrolled (0 = top, 1 = bottom).
+   JavaScript sets the number in --scroll-progress. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--green-500);
+  transform-origin: left center;
+  scale: var(--scroll-progress, 0) 1;   /* width follows the scroll, height stays */
+}
+
+/* The logo grows smoothly on hover */
+.logo-image {
+  transition: scale 0.4s var(--ease-smooth);
+}
+
+
+/* ----- 18.6 FORM ----- */
+
+/* The small icon turns green while its field is being used.
+   ":focus-within" means "something inside this box has the cursor". */
+.field-icon {
+  transition: color 0.25s ease;
+}
+
+.field:focus-within .field-icon {
+  color: var(--green-700);
+}
+
+/* Error texts and the thank-you message slide in softly
+   instead of popping up suddenly. */
+.has-error > .field-error {
+  animation: message-in 0.3s var(--ease-smooth) both;
+}
+
+.form-status.is-success,
+.form-status.is-error {
+  animation: message-in 0.45s var(--ease-smooth) both;
+}
+
+@keyframes message-in {
+  from { opacity: 0; translate: 0 -5px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+/* ----- 18.7 CARDS, IMAGES AND LISTS -----
+   These rules only say "change smoothly". The hover values
+   themselves are in the "@media (hover: hover)" block above. */
+.care-card,
+.therapy-card,
+.step-icon {
+  transition: translate 0.4s var(--ease-smooth), box-shadow 0.4s ease;
+}
+
+.trust-item .icon,
+.care-card .icon,
+.therapy-info .icon,
+.why-list .icon {
+  transition: scale 0.4s var(--ease-smooth);
+}
+
+/* Photos zoom slowly, which feels calm */
+.therapy-card img,
+.cta-image,
+.locations-image {
+  transition: scale 0.8s var(--ease-smooth);
+}
+
+/* The herb photo grows from its left edge, so it stays attached
+   to the left side of the banner. */
+.cta-image {
+  transform-origin: left center;
+}
+
+
+/* ----- 18.8 FAQ ----- */
+.faq-item {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq-question {
+  transition: color 0.25s ease;
+}
+
+.faq-image {
+  transition: scale 0.5s var(--ease-smooth), box-shadow 0.5s ease;
+}
+
+/* The answer text fades in while the answer opens
+   (the opening itself was already animated in section 12). */
+.faq-answer-inner {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.faq-item.is-open .faq-answer-inner {
+  opacity: 1;
+}
+
+
+/* ----- 18.9 BACKGROUND ELEMENTS -----
+   Very slow, very small movements that make the page feel
+   alive. They are only decoration and never cover any text. */
+
+/* The leaf sprigs at the page edges sway like in a light breeze.
+   "infinite alternate" = repeat forever, forwards then backwards. */
+.deco-sprig {
+  animation: leaf-sway 7s ease-in-out infinite alternate;
+}
+
+/* The right sprig starts later, so the two do not move in step */
+.deco-sprig-right {
+  animation-delay: -3s;
+}
+
+/* The small two-leaf picture above the form heading sways too */
+.form-leaf {
+  animation: leaf-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes leaf-sway {
+  from { rotate: -2.5deg; translate: 0 0; }
+  to   { rotate: 2.5deg;  translate: 0 5px; }
+}
+
+
+/* ----- 18.10 REDUCED MOTION (ACCESSIBILITY) -----
+   Some people feel unwell when things move on the screen.
+   They can switch on "reduce motion" in their phone or
+   computer settings. For these visitors we switch off the
+   loader, the smooth scrolling and all animations.
+   (assets/js/script.js also checks this setting and then does not
+   start the scroll reveals.) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* No page loader */
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  /* "!important" makes sure these two lines win over every rule above */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   19. POPUPS (modal)
+   A "modal" is a box that opens on top of the page, with a
+   dark layer behind it. The page has two:
+     - the enquiry popup ("Book a Consultation" and
+       "Request Appointment")
+     - the branch popup ("Find Your Nearest Clinic"),
+       whose inside is styled in section 20
+   Both use the same frame, overlay, close button and
+   open/close animation from this section.
+
+   The form card itself is NOT styled here. It is the same
+   card as in the hero (section 5) and keeps all its styles.
+   assets/js/script.js (section 7) only moves it into this frame.
+
+   Classes added by JavaScript:
+     is-open     on .modal: the popup is showing
+     popup-open  on <html>: the page behind must not scroll
+   ========================================================= */
+:root {
+  --popup-time: 0.3s;   /* keep the same as POPUP_CLOSE_TIME_MS in assets/js/script.js */
+}
+
+/* The frame covers the whole screen and centres the form.
+   Closed: invisible and cannot be clicked ("visibility: hidden").
+   The "visibility" change waits until the fade-out has finished. */
+.modal {
+  position: fixed;          /* stays in place while the page scrolls */
+  inset: 0;                 /* top, right, bottom and left are all 0 */
+  z-index: 900;             /* above the page, below the page loader (1000) */
+  display: flex;
+  padding: 20px 16px;
+  overflow-y: auto;         /* on a very short screen the popup itself can scroll */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--popup-time) ease,
+              visibility 0s linear var(--popup-time);
+}
+
+/* Open: fade in */
+.modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--popup-time) ease;
+}
+
+/* The dark see-through layer behind the form */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 40, 22, 0.62);
+}
+
+/* The box that holds the close button and the form card.
+   It is as wide as the form card in the hero (362px).
+   "margin: auto" centres it in both directions.
+   Closed: a little lower and a little smaller. */
+.modal-dialog {
+  position: relative;       /* the close button is placed inside this box */
+  width: 100%;
+  max-width: 362px;
+  margin: auto;
+  outline: none;
+  translate: 0 24px;
+  scale: 0.96;
+  transition: translate var(--popup-time) var(--ease-smooth),
+              scale var(--popup-time) var(--ease-smooth);
+}
+
+/* Open: slide up to its normal place and size */
+.modal.is-open .modal-dialog {
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Round close button in the top-right corner of the form card */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;               /* on top of the form card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-800);
+  cursor: pointer;
+  transition: background-color 0.2s ease, rotate 0.3s var(--ease-smooth);
+}
+
+.modal-close .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+.modal-close:hover {
+  background: #dbe8cc;
+  rotate: 90deg;
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* The page behind the popup does not scroll while it is open */
+html.popup-open {
+  overflow: hidden;
+}
+
+/* Invisible box that keeps the form's place in the hero while
+   the form is in the popup. JavaScript gives it the form's size. */
+.form-card-placeholder {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* Tablets and phones: the form card may be up to 420px wide
+   (see section 22.1), so the popup box allows the same. */
+@media (max-width: 1199px) {
+  #enquiry-modal .modal-dialog {
+    max-width: 420px;
+  }
+}
+
+/* =========================================================
+   20. BRANCH POPUP
+   The popup that opens from "Find Your Nearest Clinic".
+   It uses the shared popup frame from section 19 (.modal)
+   and the colours, fonts and buttons of the rest of the site.
+   The branch buttons and detail rows are made by
+   assets/js/script.js (section 5) from the BRANCHES list.
+   ========================================================= */
+
+/* This popup is wider than the enquiry form */
+.branch-dialog {
+  max-width: 560px;
+}
+
+/* The white card (same corners and shadow as the form card) */
+.branch-card {
+  padding: 14px 30px 26px;
+  background: var(--white);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+/* Small two-leaf picture above the heading (same as on the form) */
+.branch-leaf {
+  display: block;
+  width: 30px;
+  height: 26px;
+  margin: 0 auto 5px;
+  animation: leaf-sway 6s ease-in-out infinite alternate;
+}
+
+.branch-title {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--green-800);
+}
+
+/* ----- The four branch buttons ----- */
+.branch-tabs {
+  display: flex;
+  flex-wrap: wrap;           /* go to a second row when they do not fit */
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+.branch-tab {
+  padding: 7px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;      /* pill shape */
+  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.branch-tab:hover {
+  border-color: var(--green-700);
+}
+
+.branch-tab:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+/* The chosen branch (assets/js/script.js adds "is-active") */
+.branch-tab.is-active {
+  background: var(--green-800);
+  border-color: var(--green-800);
+  color: var(--white);
+}
+
+/* ----- The details of the chosen branch ----- */
+.branch-panel {
+  padding: 16px 20px 18px;
+  background: var(--green-100);
+  border-radius: var(--radius-card);
+  text-align: left;
+}
+
+.branch-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-900);
+}
+
+.branch-details {
+  margin-top: 8px;
+}
+
+/* One row: icon on the left, label and value on the right */
+.branch-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid #d5e0c6;
+  /* each row fades in when a branch is chosen */
+  animation: branch-row-in 0.45s var(--ease-smooth) both;
+}
+
+/* The rows appear one after another */
+.branch-details li:nth-child(2) { animation-delay: 50ms; }
+.branch-details li:nth-child(3) { animation-delay: 100ms; }
+.branch-details li:nth-child(4) { animation-delay: 150ms; }
+.branch-details li:nth-child(5) { animation-delay: 200ms; }
+.branch-details li:nth-child(6) { animation-delay: 250ms; }
+
+@keyframes branch-row-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+.branch-details .icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--green-700);
+}
+
+/* Small heading above each value, e.g. "ADDRESS" */
+.branch-detail-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-700);
+}
+
+/* "pre-line" keeps line breaks that are typed in the BRANCHES list.
+   "overflow-wrap" breaks a very long email address instead of
+   letting it stick out of the popup on a small phone. */
+.branch-detail-value {
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Phone numbers and email addresses are links */
+a.branch-detail-value {
+  color: var(--green-800);
+  font-weight: 400;
+}
+
+a.branch-detail-value:hover {
+  text-decoration: underline;
+}
+
+/* Note shown while a branch has no details yet */
+.branch-pending {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* "Enquire" and "Google Maps" buttons share the row equally */
+.branch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.branch-actions .btn {
+  flex: 1 1 160px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+/* Phones: a little less padding and smaller text */
+@media (max-width: 767px) {
+  .branch-card {
+    padding: 12px 16px 18px;
+  }
+
+  .branch-title {
+    font-size: 25px;
+  }
+
+  .branch-tab {
+    padding: 7px 13px;
+    font-size: 13.5px;
+  }
+
+  .branch-panel {
+    padding: 14px 14px 16px;
+  }
+
+  .branch-name {
+    font-size: 19px;
+  }
+}
+
+
+/* =========================================================
+   21. ENQUIRY FORM: EXTRA FIELDS
+   The form got one more field (Email) for the email sending.
+   These rules make room for it.
+   ========================================================= */
+
+/* The spam trap field ("honeypot", see index.html).
+   It is moved far off the screen so people never see it,
+   but robots that read the HTML still find it and fill it in. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* LAPTOP SCREENS (1200px to 1679px wide)
+   Here the form card sits on the banner photo, and the banner is
+   only as tall as the photo. With the extra field the card would
+   stick out below the banner, so on these screens the card is made
+   a little more compact: the heading goes on one line and the
+   fields and gaps are a few pixels smaller.
+   Phones, tablets and small laptops (section 22.1) and large monitors
+   are not changed. */
+@media (min-width: 1200px) and (max-width: 1679px) {
+  .form-card {
+    padding: 8px 26px 14px;
+  }
+
+  /* A little gap so the leaf does not touch the one-line heading */
+  .form-leaf {
+    margin-bottom: 3px;
+  }
+
+  /* "Book Your Consultation" on one line: the <br> is switched off */
+  .form-title {
+    margin-bottom: 9px;
+    font-size: 27px;
+  }
+
+  .form-title br {
+    display: none;
+  }
+
+  .field {
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field select {
+    height: 32px;
+  }
+
+  .field textarea {
+    height: 44px;
+    min-height: 44px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  /* The icons move up 1px to stay in the middle of the smaller fields */
+  .field-icon,
+  .field-chevron {
+    top: 7px;
+  }
+
+  .btn-submit {
+    margin-top: 4px;
+    padding: 8px 20px;
+  }
+
+  .consent {
+    margin-top: 9px;
+  }
+}
+
+
+/* ----- Thank You message -----
+   It lives inside the form card, below the form (see index.html),
+   and is hidden until an enquiry was sent successfully.
+   assets/js/script.js then adds the class "is-sent" to the card:
+   the heading and the form are hidden and this message is
+   shown in their place. The card keeps its size. */
+.form-thanks {
+  display: none;
+  padding: 10px 0 6px;
+  text-align: center;
+  outline: none;
+}
+
+.form-card.is-sent .form-title,
+.form-card.is-sent .consult-form {
+  display: none;
+}
+
+/* The card becomes a column so the message sits in its middle */
+.form-card.is-sent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-card.is-sent .form-thanks {
+  display: block;
+  animation: message-in 0.5s var(--ease-smooth) both;   /* soft fade-in (section 18.6) */
+}
+
+/* Green tick above the heading */
+.form-thanks-icon {
+  width: 54px;
+  height: 54px;
+  margin: 12px auto 12px;
+  color: #2f9e44;
+}
+
+.form-thanks-title {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--green-800);
+}
+
+.form-thanks-text {
+  margin: 10px 0 20px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.form-thanks .btn {
+  padding: 9px 22px;
+  font-size: 15.5px;
+}
+
+
+/* =========================================================
+   22. RESPONSIVE FINISHING TOUCHES
+   Small changes that make the page work well on EVERY screen
+   size. Nothing here changes the design: colours, fonts and
+   animations stay the same.
+
+   This section is at the END of the file on purpose. When two
+   rules set the same thing, the LATER one wins, so these rules
+   win over the ones above.
+
+   22.1 Hero and form: banner on top, form below (up to 1199px)
+   22.2 Phones: a bigger, readable banner (up to 600px)
+   22.3 Touch screens: buttons and fields big enough for a finger
+   22.4 Long words and very small phones
+   22.5 Loading spinner in the "Request Appointment" button
+   ========================================================= */
+
+
+/* ----- 22.1 HERO AND FORM (screens up to 1199px wide) -----
+   On a desktop the form card sits ON the banner photo. The banner
+   gets less tall as the screen gets narrower, and below 1200px it
+   is no longer tall enough to hold the card: the card stuck out
+   over the header and the cream strip.
+   So up to 1199px (phones, tablets, small laptops) the complete
+   banner is shown on top and the form card below it. */
+@media (max-width: 1199px) {
+  .hero {
+    aspect-ratio: auto;
+    padding-top: 36.15%; /* reserve the banner image's actual 2086:754 ratio */
+  }
+
+  .hero .hero-inner {
+    display: block;
+    height: auto;
+    padding-top: 22px;
+    padding-bottom: 26px;
+  }
+
+  /* The form card is centred and can use the full width (up to 420px) */
+  .form-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .hero .form-card {
+    transform: none;
+  }
+
+  /* Fields that are easy to tap with a finger: 44px is the smallest
+     size Apple and Google recommend for anything you tap. */
+  .field input,
+  .field select,
+  .field textarea {
+    height: 44px;
+    font-size: 16px; /* 16px stops phones from zooming in on focus */
+  }
+
+  /* The message box keeps its own height */
+  .field textarea {
+    height: auto;
+    min-height: 60px;
+    padding-top: 10px;
+  }
+
+  /* The icons move down to stay in the middle of the taller fields */
+  .field-icon,
+  .field-chevron {
+    top: 13px;
+  }
+
+  .btn-submit {
+    min-height: 46px;
+  }
+}
+
+
+/* Small laptops: the leaf sprigs at the page edges get smaller (the
+   same size as on tablets), so they do not lie over the first and
+   last "Areas of Care" card. */
+@media (max-width: 1240px) {
+  .deco-sprig {
+    width: 60px;
+    height: 100px;
+    opacity: 0.6;
+  }
+}
+
+
+/* ----- 22.2 PHONES: A BIGGER BANNER (screens up to 600px wide) -----
+   The heading is part of the banner PICTURE. When the whole picture
+   is squeezed onto a phone, its words become too small to read.
+   So on phones the picture is shown 1.7 times bigger. Its right
+   edge (plants only) is cut off; the heading and the two people
+   stay in view.
+     61.45vw = 36.15% x 1.7   ("vw" = 1% of the screen width)
+     -5vw    = the picture starts a little to the left of the screen */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 61.45vw;
+    background-size: auto 61.45vw;
+    background-position: -5vw top;
+  }
+}
+
+
+/* ----- 22.3 TOUCH SCREENS -----
+   "pointer: coarse" means: the main way to point is a finger (phones
+   and tablets), not a mouse. Everything that can be tapped gets a
+   height of at least 44px there. With a mouse nothing changes. */
+@media (pointer: coarse) {
+  .btn,
+  .faq-question,
+  .branch-tab {
+    min-height: 44px;
+  }
+
+  /* The close button of a popup keeps its look, but an invisible
+     area around it (6px on every side) also counts as the button. */
+  .modal-close::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  /* A bigger tick box and slightly bigger text for the consent line */
+  .consent-label {
+    align-items: center;
+    font-size: 13px;
+  }
+
+  .consent-label input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+  }
+}
+
+
+/* ----- 22.4 LONG WORDS AND VERY SMALL PHONES -----
+   "overflow-wrap: break-word" breaks a very long word (or an email
+   address) onto the next line instead of letting it stick out of its
+   box, which would make the page scroll sideways. */
+h1, h2, h3, p, li, label {
+  overflow-wrap: break-word;
+}
+
+/* A button is never wider than the box it is in */
+.btn {
+  max-width: 100%;
+}
+
+/* Phones up to 380px: the form heading and button text get a little
+   smaller so they fit comfortably on one line. */
+@media (max-width: 380px) {
+  .form-title {
+    font-size: 28px;
+  }
+
+  .btn-submit {
+    gap: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
+    font-size: 17px;
+  }
+
+  .cta-banner .btn,
+  .footer-cta .btn,
+  .locations-action .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: 16px;
+  }
+}
+
+
+/* ----- 22.5 LOADING SPINNER IN THE SUBMIT BUTTON -----
+   While the enquiry is on its way to the server, assets/js/script.js
+   adds the class "is-loading" to the button. The arrow is hidden and
+   a small spinning circle is shown in its place, so the visitor can
+   see that something is happening. It reuses the "loader-spin"
+   movement of the page loader (section 18.2). */
+.btn-submit.is-loading .icon {
+  display: none;
+}
+
+.btn-submit.is-loading::after {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--white);   /* one bright part makes the turning visible */
+  border-radius: 50%;
+  animation: loader-spin 0.7s linear infinite;
+}
+
+/* Visitors who asked for less movement get a slow, calm turn
+   instead of none, so they can still see that the form is busy.
+   "!important" is needed to win over the rule in section 18.10. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-submit.is-loading::after {
+    animation: loader-spin 1.6s linear infinite !important;
+  }
+}

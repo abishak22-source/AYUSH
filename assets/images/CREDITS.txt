@@ -1,0 +1,24 @@
+Image sources
+
+CLIENT IMAGES (the clinic's own files, downloaded unchanged from the client's
+website www.ayurvedasg.com with permission. Do not edit them.)
+
+logo.webp               logo.png
+hero-background.png     Hero background, uploaded by the client (unchanged picture; file renamed from hero-client.webp)
+therapy-abhyangam.jpg   abhyanga_ayurveda_therapy_165.jpg-e1772872961698.jpeg
+therapy-kativasthi.jpg  kativasti_ayurveda_therapy_2_178.jpg.jpeg
+therapy-elakizhi.jpg    podikkizhi_ayurveda_tab-e1772541923762.jpeg  (the photo the client's site shows on its Elakizhi card)
+therapy-shirodhara.jpg  shirodhara_ayurveda_therapy_3_220.jpg-scaled.jpeg
+therapy-nasyam.jpg      nasya_ayurveda-scaled-e1772523492116.jpeg
+therapy-steam-bath.jpg  Herbal-Steam-Bath.jpeg
+(all from https://www.ayurvedasg.com/wp-content/uploads/2026/03/ , logo from /2026/02/)
+
+STAND-IN STOCK PHOTOS (Unsplash, free to use under https://unsplash.com/license)
+Replace with the clinic's own photos when available, keeping the same file names.
+
+cta-herbs.jpg          https://images.unsplash.com/photo-1765118527220-da9c7a560b13
+faq-herbs.jpg          https://images.unsplash.com/photo-1544161558-d5fa96ee28c6
+
+SOURCE NOT RECORDED
+
+clinic-lobby.png       photo in the clinic locations banner (where it came from was not written down; please confirm)

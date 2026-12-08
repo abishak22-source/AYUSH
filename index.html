@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayush Ayurveda Singapore | Authentic Kerala Ayurveda</title>
+  <meta name="description" content="Personalised consultations, traditional therapies and Ayurvedic massage in Singapore.">
+
+  <!-- Favicon: the small logo shown in the browser tab, in bookmarks and on phones.
+       All files are made from assets/images/logo.webp and are in the images folder.
+       The browser picks the size it needs:
+         favicon.ico          16, 32 and 48 pixels in one file (works in every browser)
+         favicon-..x...png    the same three sizes as separate PNG files
+         favicon.png          192 pixels, for Android phones
+         apple-touch-icon.png 180 pixels, for iPhone and iPad home screens -->
+  <link rel="icon" href="assets/images/favicons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicons/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicons/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png">
+
+  <!-- Fonts: Lora (serif headings) and Lexend (sans-serif body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       ICON LIBRARY
+       Every icon is drawn once here and reused on the page
+       with <svg class="icon"><use href="#icon-name"></use></svg>
+       ===================================================== -->
+  <svg class="icon-library" aria-hidden="true">
+    <defs>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/>
+      </symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/>
+        <path fill="currentColor" stroke="none" d="M9.2 7.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.100s.9 2.500 1.100 2.700c.1.2 1.800 2.900 4.500 3.900 2.200.8 2.700.7 3.200.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3l-1.700-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.100-.4-2-1.200-.8-.7-1.300-1.500-1.400-1.800-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5z"/>
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.6"/>
+        <path d="M4.500 20c.6-3.800 3.700-5.800 7.500-5.800s6.900 2 7.500 5.800z"/>
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.600a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/>
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/>
+        <path d="M3.500 9.500h17M8 3v4M16 3v4"/>
+        <path stroke-width="2.200" d="M8 13.200h.01M12 13.200h.01M16 13.200h.01M8 16.800h.01M12 16.800h.01M16 16.800h.01"/>
+      </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24">
+        <path d="M4 5.500h16a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1h-8.500L7 20.500V17H4a1 1 0 0 1-1-1V6.500a1 1 0 0 1 1-1z"/>
+        <path d="M7.500 9.800h9M7.500 12.800h6"/>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6"/>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13.500 6.500L19 12l-5.500 5.500"/>
+      </symbol>
+      <symbol id="icon-people" viewBox="0 0 24 24">
+        <circle cx="12" cy="8.500" r="2.800"/>
+        <path d="M6.500 20c.3-3.300 2.500-5.200 5.500-5.200s5.200 1.900 5.500 5.200z"/>
+        <circle cx="5" cy="6.500" r="2"/>
+        <circle cx="19" cy="6.500" r="2"/>
+        <path d="M1.800 15.500c.2-2.400 1.500-3.800 3.500-3.800.8 0 1.500.2 2.100.6M22.200 15.500c-.2-2.400-1.500-3.800-3.500-3.800-.8 0-1.500.2-2.100.6"/>
+      </symbol>
+      <symbol id="icon-lotus" viewBox="0 0 24 24">
+        <path d="M12 4.500c2.200 2.400 3.200 5 3.200 7.500S14 16.800 12 18.500c-2-1.700-3.200-4-3.200-6.500s1-5.100 3.200-7.500z"/>
+        <path d="M15 8.200c2-.9 3.700-1 5-.7.300 3.300-.8 6.300-3 8.500-1.400 1.400-3.100 2.200-5 2.500"/>
+        <path d="M9 8.200c-2-.9-3.700-1-5-.7-.3 3.300.8 6.300 3 8.500 1.400 1.400 3.100 2.200 5 2.500"/>
+        <path d="M18.800 13.200c1.300 0 2.500.3 3.400.9-1.300 2.700-4.500 4.400-10.200 4.400-5.700 0-8.900-1.700-10.200-4.400.9-.6 2.100-.9 3.400-.9"/>
+      </symbol>
+      <symbol id="icon-body" viewBox="0 0 24 24">
+        <circle cx="12" cy="5.500" r="2.700"/>
+        <path d="M3.500 21v-4.500c0-3.300 2.300-5.500 5.200-5.900l3.300 2.400 3.300-2.400c2.900.4 5.200 2.600 5.200 5.900V21"/>
+        <path d="M8 21v-4.500M16 21v-4.500M10.800 18.500l1.200-2.200 1.200 2.200"/>
+      </symbol>
+      <symbol id="icon-knee" viewBox="0 0 24 24">
+        <path d="M9.500 2.500l4.200 7.300c.6 1 .5 2.300-.3 3.200l-.9 1c-.6.700-.9 1.600-.9 2.500v5"/>
+        <path d="M15 2.500l3.300 5.700c1 1.700.8 3.900-.5 5.400l-1 1.200c-.5.600-.8 1.400-.8 2.200v4.500"/>
+        <circle cx="15.300" cy="11" r="1.600"/>
+        <path d="M5 8.500c1.300 1 2 2.300 2.200 3.800M3.200 11.500c1 .6 1.600 1.500 1.900 2.600M7.500 5.800c1 .8 1.700 1.800 2 3"/>
+      </symbol>
+      <symbol id="icon-hair" viewBox="0 0 24 24">
+        <path d="M12 9.500c2.800 3 4.200 5.300 4.200 7.300a4.200 4.200 0 0 1-8.400 0c0-2 1.400-4.300 4.200-7.300z"/>
+        <path d="M12 21v-4M12 9.500C12 6 13.500 3.800 16 2.500"/>
+        <path d="M5.500 15c-.7-4.500.8-8.300 4.500-11"/>
+      </symbol>
+      <symbol id="icon-stones" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="18" rx="7.500" ry="2.800"/>
+        <ellipse cx="12" cy="12" rx="5.500" ry="2.400"/>
+        <ellipse cx="12" cy="6.500" rx="3.700" ry="2"/>
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path d="M20.500 3.500C11 3.500 5 8 5 14.500c0 1.500.4 2.800 1 3.900C12.500 19.500 20.500 15 20.500 3.500z"/>
+        <path d="M3 21.500c2.500-6 6.500-10 12-13"/>
+      </symbol>
+      <symbol id="icon-drop" viewBox="0 0 24 24">
+        <path d="M12 2.800c4.300 5 6.500 8.600 6.500 11.700a6.500 6.500 0 0 1-13 0c0-3.100 2.200-6.700 6.500-11.700z"/>
+        <path d="M8.800 15c.2 1.500 1.200 2.600 2.700 3"/>
+      </symbol>
+      <symbol id="icon-nose" viewBox="0 0 24 24">
+        <path d="M10.500 2.500v7.500c0 2.300-4.500 4.500-4.500 8a2.800 2.800 0 0 0 2.800 2.800c1.300 0 1.800-.8 3.200-.8s1.900.8 3.200.8A2.800 2.800 0 0 0 18 18c0-3.500-4.500-5.700-4.500-8V2.500"/>
+      </symbol>
+      <symbol id="icon-steam" viewBox="0 0 24 24">
+        <path d="M6.500 3c-2 2.200 2 3.800 0 6s2 3.800 0 6M12 3c-2 2.200 2 3.800 0 6s2 3.800 0 6M17.500 3c-2 2.200 2 3.800 0 6s2 3.800 0 6"/>
+        <path d="M3 19c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0"/>
+      </symbol>
+      <symbol id="icon-mortar" viewBox="0 0 24 24">
+        <path d="M3.500 11.500h17c0 4.200-2.600 7-5.500 7.800V21H9v-1.700c-2.900-.8-5.500-3.600-5.500-7.800z"/>
+        <path d="M9.500 11.500L16.500 3.200c.5-.6 1.400-.6 1.900-.1.500.5.500 1.300 0 1.800l-5.400 6.600"/>
+        <path d="M5.500 8.500c.8-1.500 2.200-2 3.500-1.500"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10.500" fill="currentColor" stroke="none"/>
+        <path stroke="#fff" stroke-width="2.400" d="M7.300 12.400l3.200 3.200 6.200-6.600"/>
+      </symbol>
+      <!-- Cross used by the close button of the enquiry popup -->
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </symbol>
+      <!-- Icons used in the branch popup -->
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7.5l8.5 6 8.5-6"/>
+      </symbol>
+      <symbol id="icon-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M15.5 8.5l-2 5-5 2 2-5z"/>
+      </symbol>
+      <symbol id="icon-train" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="14" rx="3"/>
+        <path d="M5 11h14M9.5 17L8 21M14.5 17l1.5 4"/>
+        <path stroke-width="2.2" d="M9 14h.01M15 14h.01"/>
+      </symbol>
+      <symbol id="icon-bus" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="13" rx="2.5"/>
+        <path d="M4 11h16M7.5 17v2.5M16.5 17v2.5"/>
+        <path stroke-width="2.2" d="M8 14h.01M16 14h.01"/>
+      </symbol>
+      <!-- Two-leaf mark shown above the form heading -->
+      <symbol id="icon-logo-leaf" viewBox="0 0 48 48">
+        <path fill="#2f7d32" stroke="none" d="M25 44C22 32 26 16 40 4c4 16-2 32-15 40z"/>
+        <path fill="#7ab648" stroke="none" d="M22 44C10 40 4 30 4 16c12 3 19 13 18 28z"/>
+        <path fill="none" stroke="#fff" stroke-width="1.300" d="M25 42C27 30 31 19 38 9M21 42C18 33 13 25 7 19"/>
+      </symbol>
+      <!-- Leaf sprig used as a page-side decoration -->
+      <symbol id="deco-sprig" viewBox="0 0 120 200">
+        <path fill="none" stroke="#8fae6b" stroke-width="2" d="M4 4c30 40 55 95 70 190"/>
+        <path fill="#9cc56f" d="M22 34C44 14 74 10 104 20 88 44 58 54 30 48z"/>
+        <path fill="#7fb04f" d="M40 72c26-14 52-10 76 6-20 18-48 22-72 8z"/>
+        <path fill="#a9cf80" d="M52 112c20-8 42-2 58 14-18 12-40 12-56-2z"/>
+        <path fill="#8dbb5d" d="M30 62C14 76 8 96 12 120c18-10 26-30 22-52z"/>
+        <path fill="#9cc56f" d="M52 108c-16 12-22 32-18 54 18-10 26-30 22-50z"/>
+        <path fill="#b5d792" d="M64 150c14-4 28 2 38 14-14 8-28 6-38-6z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+
+  <!-- =====================================================
+       HEADER: logo on the left, contact buttons on the right
+       ===================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <!-- The clinic's own logo image. width/height keep its original proportions. -->
+        <img class="logo-image" src="assets/images/logo.webp" alt="Ayush Ayurveda Singapore" width="181" height="95">
+      </a>
+
+      <!-- TODO: replace the placeholder numbers below with the real clinic numbers -->
+      <nav class="header-actions" aria-label="Contact options">
+        <a href="tel:+6500000000" class="btn btn-outline">
+          <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          Call Us
+        </a>
+        <a href="https://wa.me/6500000000" class="btn btn-green" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="top">
+
+    <!-- =====================================================
+         HERO: background photo, heading on the left,
+         consultation form card on the right
+         ===================================================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Discover Authentic<br>
+            Kerala Ayurveda<br>
+            <span class="hero-title-accent">in Singapore</span>
+          </h1>
+          <!-- Curved green underline below the heading -->
+          <svg class="hero-swoosh" viewBox="0 0 130 12" aria-hidden="true">
+            <path d="M2 9C40 1 85 1 128 5 90 5 45 6 2 9z"/>
+          </svg>
+          <p class="hero-text">
+            Personalised consultations,<br>
+            traditional therapies and<br>
+            Ayurvedic massage.
+          </p>
+        </div>
+
+        <!-- Consultation form card -->
+        <div class="form-card" id="book">
+          <svg class="form-leaf" aria-hidden="true"><use href="#icon-logo-leaf"></use></svg>
+          <h2 class="form-title">Book Your <br>Consultation</h2>
+
+          <form id="consultation-form" class="consult-form" novalidate>
+
+            <!-- SPAM TRAP ("honeypot"): people cannot see this field, so they
+                 leave it empty. Robots fill in every field. If it has a value,
+                 php/send-enquiry.php knows a robot sent the form. -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="full-name" class="sr-only">Full Name</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+              <input type="text" id="full-name" name="fullName" placeholder="Full Name" autocomplete="name" required>
+              <p class="field-error" id="full-name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="mobile" class="sr-only">Mobile Number</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+              <input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" autocomplete="tel" inputmode="tel" required>
+              <p class="field-error" id="mobile-error" role="alert"></p>
+            </div>
+
+            <!-- Email: the confirmation email is sent to this address -->
+            <div class="field">
+              <label for="email" class="sr-only">Email Address</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+              <input type="email" id="email" name="email" placeholder="Email Address" autocomplete="email" inputmode="email" maxlength="254" required>
+              <p class="field-error" id="email-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="clinic" class="sr-only">Preferred Clinic</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+              <!-- The branch options are filled in by assets/js/script.js (see BRANCHES list) -->
+              <select id="clinic" name="clinic">
+                <option value="">Preferred Clinic</option>
+              </select>
+              <svg class="icon field-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </div>
+
+            <div class="field">
+              <label for="preferred-date" class="sr-only">Preferred Date (optional)</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              <input type="text" id="preferred-date" name="preferredDate" placeholder="Preferred Date (optional)" data-date-field>
+              <p class="field-error" id="preferred-date-error" role="alert"></p>
+            </div>
+
+            <div class="field field-textarea">
+              <label for="message" class="sr-only">Message (Optional)</label>
+              <svg class="icon field-icon" aria-hidden="true"><use href="#icon-message"></use></svg>
+              <textarea id="message" name="message" rows="2" placeholder="Message (Optional)" maxlength="500"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-green btn-submit">
+              Request Appointment
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+
+            <div class="consent">
+              <label class="consent-label" for="consent">
+                <input type="checkbox" id="consent" name="consent" required>
+                <span>I agree to be contacted by Ayush Ayurveda regarding my enquiry.</span>
+              </label>
+              <p class="field-error" id="consent-error" role="alert"></p>
+            </div>
+
+            <!-- Success / failure message appears here after submitting -->
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- THANK YOU MESSAGE
+               Hidden at first. assets/js/script.js shows it in place of the form,
+               but ONLY after the server confirmed that the enquiry was
+               saved. If that fails, the red error message above is
+               shown instead and the form stays as it is. -->
+          <div class="form-thanks" id="form-thanks" tabindex="-1">
+            <svg class="icon form-thanks-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            <h2 class="form-thanks-title">Thank you!</h2>
+            <p class="form-thanks-text">Your appointment request has been received. Our team will contact you shortly.</p>
+            <button type="button" class="btn btn-outline" id="form-thanks-again">Send Another Enquiry</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         TRUST HIGHLIGHTS: three facts in a cream strip
+         ===================================================== -->
+    <section class="trust" aria-label="Highlights">
+      <ul class="container trust-list">
+        <li class="trust-item">
+          <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+          Established in 2008
+        </li>
+        <li class="trust-item">
+          <svg class="icon" aria-hidden="true"><use href="#icon-people"></use></svg>
+          40+ Consultants &amp; Therapists
+        </li>
+        <li class="trust-item">
+          <svg class="icon" aria-hidden="true"><use href="#icon-lotus"></use></svg>
+          Personalised Care
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- =====================================================
+         AREAS OF CARE: four light-green cards in one row
+         ===================================================== -->
+    <section class="section care">
+      <!-- Decorative leaf sprigs at the page edges -->
+      <svg class="deco-sprig deco-sprig-left" aria-hidden="true"><use href="#deco-sprig"></use></svg>
+      <svg class="deco-sprig deco-sprig-right" aria-hidden="true"><use href="#deco-sprig"></use></svg>
+
+      <div class="container">
+        <h2 class="section-title section-title-lined">Explore Our Areas of Care</h2>
+
+        <ul class="care-grid">
+          <li class="care-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-body"></use></svg>
+            <span>Neck &amp; Back<br>Discomfort</span>
+          </li>
+          <li class="care-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-knee"></use></svg>
+            <span>Knee &amp;<br>Joint Care</span>
+          </li>
+          <li class="care-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-hair"></use></svg>
+            <span>Hair Care<br>&amp; Hair Wellness</span>
+          </li>
+          <li class="care-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-lotus"></use></svg>
+            <span>Relaxation<br>&amp; Wellness</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         THERAPIES: six photo cards, 3 columns x 2 rows
+         ===================================================== -->
+    <section class="section therapies">
+      <div class="container">
+        <h2 class="section-title section-title-lined section-title-large">Traditional Ayurvedic Therapies</h2>
+        <p class="section-subtitle">Time-tested therapies from Kerala, designed for overall well-being.</p>
+
+        <div class="therapy-grid">
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-abhyangam.jpg" alt="Therapist giving a full-body herbal oil massage" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-lotus"></use></svg>
+              <div>
+                <h3>Abhyangam</h3>
+                <p>A traditional full-body herbal oil massage that helps promote relaxation and well-being.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-kativasthi.jpg" alt="Warm oil being poured for a lower back therapy" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-stones"></use></svg>
+              <div>
+                <h3>Kativasthi</h3>
+                <p>A specialised Ayurvedic therapy with warm medicated oil for the lower back area.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-elakizhi.jpg" alt="Massage with warm herbal poultices" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg>
+              <div>
+                <h3>Elakizhi</h3>
+                <p>A soothing massage using warm herbal poultices to relax and rejuvenate the body.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-shirodhara.jpg" alt="Warm herbal oil flowing onto the forehead" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-drop"></use></svg>
+              <div>
+                <h3>Shirodhara</h3>
+                <p>A gentle and calming therapy involving a steady flow of warm herbal oil on the forehead.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-nasyam.jpg" alt="Therapist giving a gentle head and face treatment" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-nose"></use></svg>
+              <div>
+                <h3>Nasyam</h3>
+                <p>A traditional Ayurvedic therapy that supports clear breathing and overall head wellness.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="therapy-card">
+            <img src="assets/images/therapy-steam-bath.jpg" alt="Person relaxing in a warm herbal steam room" loading="lazy">
+            <div class="therapy-info">
+              <svg class="icon" aria-hidden="true"><use href="#icon-steam"></use></svg>
+              <div>
+                <h3>Herbal Steam Bath</h3>
+                <p>A revitalising steam session using medicated herbs to help relax and refresh the body.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CONSULTATION CTA: dark-green pill banner
+         ===================================================== -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <img class="cta-image" src="assets/images/cta-herbs.jpg" alt="" loading="lazy">
+          <div class="cta-text">
+            <h2>Find the Right Therapy for You</h2>
+            <p>Speak to our Ayurvedic consultant for a personalised recommendation.</p>
+          </div>
+          <!-- data-open-enquiry: assets/js/script.js opens the enquiry popup when this is clicked -->
+          <a href="#book" class="btn btn-cream" data-open-enquiry>
+            Book a Consultation
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         WHAT TO EXPECT (left) + WHY AYUSH (right)
+         ===================================================== -->
+    <section class="section expect-why">
+      <div class="container expect-why-grid">
+
+        <div class="expect">
+          <h2 class="block-title">What to Expect</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+              <span class="step-label">1. Request<br>Appointment</span>
+            </li>
+            <li class="step-arrow" aria-hidden="true">
+              <svg class="icon"><use href="#icon-arrow"></use></svg>
+            </li>
+            <li class="step">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-people"></use></svg></span>
+              <span class="step-label">2. Meet Our<br>Consultant</span>
+            </li>
+            <li class="step-arrow" aria-hidden="true">
+              <svg class="icon"><use href="#icon-arrow"></use></svg>
+            </li>
+            <li class="step">
+              <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mortar"></use></svg></span>
+              <span class="step-label">3. Discuss<br>Personalised<br>Therapy Options</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="why">
+          <h2 class="block-title">Why Ayush?</h2>
+          <ul class="why-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+              <p><strong>Experienced Team</strong> – Qualified Ayurvedic consultants and therapists</p>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+              <p><strong>Authentic Kerala Traditions</strong> – Time-tested Ayurvedic therapies and practices</p>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+              <p><strong>Individualised Care</strong> – Therapies recommended based on your unique needs and wellness goals</p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         FAQ: photo on the left, three accordion questions
+         ===================================================== -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="faq-panel">
+          <img class="faq-image" src="assets/images/faq-herbs.jpg" alt="Herbal pouch and Ayurvedic ingredients on a tray" loading="lazy">
+
+          <div class="faq-content">
+            <h2 class="block-title">Frequently Asked Questions</h2>
+
+            <div class="faq-item is-open">
+              <h3>
+                <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-answer-1">
+                  1. Do I need a consultation before the therapy?
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-answer-1">
+                <div class="faq-answer-inner">
+                  <p>Yes, a consultation helps us understand your needs and recommend a suitable therapy.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item is-open">
+              <h3>
+                <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-answer-2">
+                  2. How do I book an appointment?
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-answer-2">
+                <div class="faq-answer-inner">
+                  <p>You can submit the form on this page or contact us via call or WhatsApp to book your slot.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item is-open">
+              <h3>
+                <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-answer-3">
+                  3. Which therapy is suitable for me?
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-answer-3">
+                <div class="faq-answer-inner">
+                  <p>The right therapy depends on your health goals and concerns. Our consultant will guide you during the consultation.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CLINIC LOCATIONS: light-green banner
+         ===================================================== -->
+    <section class="locations-section">
+      <div class="container">
+        <div class="locations-banner">
+          <div class="locations-info">
+            <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+            <div>
+              <h2>Our Clinic Locations</h2>
+              <p>Multiple convenient locations across Singapore.</p>
+            </div>
+          </div>
+          <div class="locations-action">
+            <!-- data-open-branches: assets/js/script.js opens the branch popup when this is clicked -->
+            <a href="#book" class="btn btn-outline" data-open-branches>
+              Find Your Nearest Clinic
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+          <img class="locations-image" src="assets/images/clinic-lobby.png" alt="Ayush Ayurveda Singapore clinic lobby" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER CTA: full-width dark-green banner
+       ===================================================== -->
+  <footer class="footer-cta">
+    <div class="container footer-cta-inner">
+      <div class="footer-cta-text">
+        <h2>Ready to Experience the Benefits of Ayurveda?</h2>
+        <p>Book your consultation today and take the first step towards holistic well-being.</p>
+      </div>
+      <!-- data-open-enquiry: assets/js/script.js opens the enquiry popup when this is clicked -->
+      <a href="#book" class="btn btn-cream" data-open-enquiry>
+        Request Appointment
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+      </a>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================
+       ENQUIRY POPUP (modal)
+       This is only an empty frame: a dark overlay and a close
+       button. There is NO second form here. When a visitor
+       clicks "Book a Consultation" or "Request Appointment",
+       assets/js/script.js (section 7) moves the existing form card
+       (id="book", in the hero) into this frame, and moves it
+       back to the hero when the popup is closed.
+       ===================================================== -->
+  <div class="modal" id="enquiry-modal" aria-hidden="true">
+    <!-- Dark background. Clicking it closes the popup. -->
+    <div class="modal-overlay" data-close-modal></div>
+
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Book your consultation" tabindex="-1">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <!-- The existing form card is placed here while the popup is open -->
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       BRANCH POPUP (modal)
+       Opens when a visitor clicks "Find Your Nearest Clinic".
+       The branch buttons and the details are filled in by
+       assets/js/script.js (section 5) from the BRANCHES list, so the
+       addresses are written in ONE place only (script.js, section 1).
+       "Enquire" opens the enquiry popup above with the branch chosen.
+       ===================================================== -->
+  <div class="modal" id="branch-modal" aria-hidden="true">
+    <!-- Dark background. Clicking it closes the popup. -->
+    <div class="modal-overlay" data-close-modal></div>
+
+    <div class="modal-dialog branch-dialog" role="dialog" aria-modal="true" aria-labelledby="branch-modal-title" tabindex="-1">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+
+      <div class="branch-card">
+        <svg class="branch-leaf" aria-hidden="true"><use href="#icon-logo-leaf"></use></svg>
+        <h2 class="branch-title" id="branch-modal-title">Our Clinic Locations</h2>
+
+        <!-- One button per branch is added here by assets/js/script.js -->
+        <div class="branch-tabs" id="branch-tabs" role="group" aria-label="Choose a branch"></div>
+
+        <div class="branch-panel">
+          <h3 class="branch-name" id="branch-name"></h3>
+
+          <!-- The address, phone, email, directions, MRT and bus rows are added here -->
+          <ul class="branch-details" id="branch-details"></ul>
+
+          <!-- Shown only while a branch has no details in the BRANCHES list yet -->
+          <p class="branch-pending" id="branch-pending" hidden>
+            The details for this branch will be added here soon.
+          </p>
+
+          <div class="branch-actions">
+            <button type="button" class="btn btn-green" id="branch-enquire">
+              Enquire
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+            <a href="https://www.google.com/maps" class="btn btn-outline" id="branch-map" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Page behaviour: form validation, FAQ accordion, popups and animations.
+       ANIMATIONS: nothing in this HTML file was changed for them.
+       assets/js/script.js (section 6) adds the animation classes to the elements
+       when the page opens, and assets/css/style.css (section 18) holds the movement. -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
